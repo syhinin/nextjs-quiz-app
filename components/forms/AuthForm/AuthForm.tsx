@@ -22,8 +22,6 @@ export const AuthForm = () => {
   const { currentUser, loading, login, register, loginWithGoogle, logout } =
     useAuth();
 
-  console.log("currentUser", currentUser);
-
   const [activeTab, setActiveTab] = useState("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

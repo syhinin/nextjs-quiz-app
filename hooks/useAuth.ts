@@ -3,7 +3,7 @@ import { ID, OAuthProvider } from "appwrite";
 import type { Models } from "appwrite";
 import { useRouter } from "next/navigation";
 
-import { account } from "../lib/appwrite";
+import { account } from "@/lib/appwrite";
 
 export function useAuth() {
   const [currentUser, setCurrentUser] =
@@ -62,6 +62,7 @@ export function useAuth() {
   const getCurrentUser = async () => {
     try {
       const user = await account.get();
+
       setCurrentUser(user);
     } catch (error) {
       setCurrentUser(null);
