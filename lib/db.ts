@@ -2,11 +2,20 @@ import { PrismaClient } from "@prisma/client";
 import { withAccelerate } from "@prisma/extension-accelerate";
 
 declare global {
-  var cachedPrisma: PrismaClient
+  var cachedPrisma: PrismaClient;
 }
 
-export const prisma = global.cachedPrisma ?? new PrismaClient().$extends(withAccelerate());
+export const prisma =
+  global.cachedPrisma ??
+  new PrismaClient({
+    log:
+      process.env.NODE_ENV === "development"
+        ? ["query", "error", "warn"]
+        : ["error"],
+  }).$extends(withAccelerate());
 
-if (process.env.NEXT_PUBLIC_NODE_ENV !== "production") {
-  global.cachedPrisma = prisma
+if (process.env.NODE_ENV !== "production") {
+  global.cachedPrisma = prisma;
 }
+
+
